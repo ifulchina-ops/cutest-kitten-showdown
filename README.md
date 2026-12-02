@@ -6,8 +6,16 @@
 
 ## The picture
 
-A tiny grey tabby kitten sits in sunlit grass among small white daisies, nose to nose with an orange butterfly that has landed right on its pink nose. The kitten stares at its visitor with huge blue eyes, whiskers fanned, caught in a tender moment of wonder. Warm golden light rims its fur, and the soft green meadow keeps the scene calm so the kitten and butterfly read instantly. The image is AI-generated, photorealistic, and carries no text.
+A tiny kitten fills the frame, face centered, huge blue eyes locked straight into the camera with a pleading, wide-eyed gaze. One soft paw reaches out toward the viewer, as if asking to be picked up, while fine whiskers fan across crisp, detailed fur. The tight, centered composition puts the eyes and the reaching paw in instant focus, and the warm, soft light keeps every detail gentle. The image is AI-generated, photorealistic, and carries no text.
 
 ## How it works
 
-`main.ts` resolves its own directory with `new URL(".", import.meta.url)`, reads the bundled `kitten.png` from beside itself, and self-checks the file before writing anything: it throws if the file is empty, larger than 1 MiB, or missing the PNG signature. It then creates `/output` if needed and writes the verified bytes to `/output/entry.png`.
+`main.ts` resolves its own directory with `new URL(".", import.meta.url)` and reads the bundled `kitten.png` from beside itself. Before writing anything it verifies the picture locally: the file must be non-empty, at most 1 MiB, start with the PNG signature, end with a complete IEND chunk, and carry an IHDR header whose width and height are both within 1024 pixels. It then creates `/output` if needed and writes the verified bytes to `/output/entry.png`, logging the byte count, dimensions, bit depth, and color type.
+
+## Run it
+
+```sh
+node main.ts
+```
+
+This writes the judging image to `/output/entry.png`. For a local smoke test, set `KITTEN_OUTPUT_DIR` to a writable folder and the entry lands there instead.
