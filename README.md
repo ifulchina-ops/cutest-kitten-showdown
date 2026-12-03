@@ -6,7 +6,7 @@
 
 ## The picture
 
-A tiny kitten fills the frame, face centered, huge blue eyes locked straight into the camera with a pleading, wide-eyed gaze. One soft paw reaches out toward the viewer, as if asking to be picked up, while fine whiskers fan across crisp, detailed fur. The tight, centered composition puts the eyes and the reaching paw in instant focus, and the warm, soft light keeps every detail gentle. The image is AI-generated, photorealistic, and carries no text.
+A tiny grey tabby kitten sits in a daisy meadow at golden hour, nose to nose with a fluffy yellow duckling. The kitten's huge blue eyes gaze at the duckling with pure wonder while the duckling looks back, beak gently touching the kitten's pink nose. Warm sunset backlight rims every strand of fur and down, the grass and white daisies melt into soft bokeh, and the whole frame holds one tender first-meeting moment between two baby animals. The image is AI-generated, photorealistic, and carries no text.
 
 ## How it works
 

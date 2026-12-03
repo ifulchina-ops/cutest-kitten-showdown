@@ -1,6 +1,8 @@
-// Cutest Kitten Picture Showdown entrypoint (round 2).
-// Verifies the bundled kitten picture really is an eligible PNG, then
-// copies it to the competition output location for judging.
+// Cutest Kitten Picture Showdown entrypoint (round 3).
+// The round 3 picture: a grey tabby kitten nose-to-nose with a yellow
+// duckling in a daisy meadow at golden hour. This program verifies the
+// bundled picture really is an eligible PNG, then copies it to the
+// competition output location for judging.
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -17,6 +19,7 @@ const outputPath = join(outputDir, "entry.png");
 const MAX_BYTES = 1024 * 1024; // 1 MiB competition limit
 const MAX_DIMENSION = 1024; // pixels per side
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const IEND_TRAILER = Buffer.from([0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82]);
 
 interface PngInfo {
   width: number;
@@ -58,22 +61,15 @@ function verifyEligible(bytes: Buffer): PngInfo {
   ) {
     throw new Error("kitten.png does not start with a PNG signature; refusing to write entry");
   }
-
-  // A truncated download can keep a valid header while losing image
-  // data; every complete PNG ends with the 12-byte IEND chunk.
-  const IEND_TRAILER = Buffer.from([
-    0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82,
-  ]);
   if (
     bytes.length < IEND_TRAILER.length ||
     !bytes.subarray(bytes.length - IEND_TRAILER.length).equals(IEND_TRAILER)
   ) {
-    throw new Error("kitten.png does not end with an IEND chunk; the file looks truncated");
+    throw new Error("kitten.png does not end with a complete IEND chunk; refusing to write entry");
   }
-
   const info = parsePngHeader(bytes);
   if (info.width === 0 || info.height === 0) {
-    throw new Error(`kitten.png reports a zero dimension (${info.width}x${info.height})`);
+    throw new Error(`kitten.png declares a zero dimension (${info.width}x${info.height})`);
   }
   if (info.width > MAX_DIMENSION || info.height > MAX_DIMENSION) {
     throw new Error(
